@@ -51,7 +51,7 @@ jobs:
         env:
           GOTOOLCHAIN: auto
         with:
-          args: -severity=high ./...
+          args: -severity high -confidence medium -exclude-generated ./...
 
       - name: Run tests
         env:

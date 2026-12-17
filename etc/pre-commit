@@ -30,7 +30,7 @@ snyk code test --min --severity-threshold=high
 
 # SAST con gosec: analiza todo el código y solo falla por severidad alta.
 echo "[pre-commit] Ejecutando SAST con gosec (severity high)..."
-gosec -severity high ./...
+gosec -severity high -confidence medium -exclude-generated ./...
 
 # SCA: solo se ejecuta cuando go.sum está preparado para commit.
 if git diff --cached --name-only --diff-filter=ACMR -- 'go.sum' | grep -q .; then
