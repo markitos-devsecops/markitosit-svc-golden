@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package degops.svc.golden;
+
+option go_package = "degops-svc-golden/internal/infrastructure/gapi;gapi";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/struct.proto";
+
+message Change {
+  string id = 1;
+  string user_id = 2;
+  string name = 3;
+  string description = 4;
+  string tags = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message CreateChangeRequest {
+  string user_id = 1;
+  string name = 2;
+  string description = 3;
+  string tags = 4;
+}
+
+message CreateChangeResponse {
+  string id = 1;
+}
+
+message UpdateChangeRequest {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string tags = 4;
+}
+
+message GetChangeRequest {
+  string id = 1;
+}
+
+message DeleteChangeRequest {
+  string id = 1;
+}
+
+message ListChangesByUserRequest {
+  string user_id = 1;
+}
+
+message ListChangesByUserResponse {
+  repeated Change changes = 1;
+}
+
+message HealthyResponse {
+  google.protobuf.Struct metrics = 1;
+}
+
+service ChangeService {
+  rpc Healthy(google.protobuf.Empty) returns (HealthyResponse);
+  rpc Create(CreateChangeRequest) returns (CreateChangeResponse);
+  rpc Update(UpdateChangeRequest) returns (google.protobuf.Empty);
+  rpc Get(GetChangeRequest) returns (Change);
+  rpc Delete(DeleteChangeRequest) returns (google.protobuf.Empty);
+  rpc ListByUser(ListChangesByUserRequest) returns (ListChangesByUserResponse);
+}

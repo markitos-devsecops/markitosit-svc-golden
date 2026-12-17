@@ -1,0 +1,59 @@
+name: Appsec Workflow
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  appsec:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: service_changes
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.5"
+
+      - name: Run Snyk to check for vulnerabilities
+        uses: snyk/actions/golang@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high
+
+      - name: Run Snyk code test to check for vulnerabilities in code
+        uses: snyk/actions/golang@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high
+          command: code test
+
+      - name: Run Gosec Security Scanner
+        uses: securego/gosec@master
+        env:
+          GOTOOLCHAIN: auto
+        with:
+          args: -severity=high ./...
+
+      - name: Run tests
+        env:
+          DATABASE_DSN: postgres://postgres:postgres@127.0.0.1:5432/service_changes?sslmode=disable
+        run: go test -v ./...

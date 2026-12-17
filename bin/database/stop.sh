@@ -1,0 +1,1 @@
+docker compose -f etc/docker-compose-local.yaml down -v

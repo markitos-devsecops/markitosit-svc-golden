@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+readonly ROOT_DIR="$(git rev-parse --show-toplevel)"
+cd "$ROOT_DIR"
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "Error: gitleaks no está instalado o no está en PATH." >&2
+  exit 1
+fi
+
+if ! command -v snyk >/dev/null 2>&1; then
+  echo "Error: snyk no está instalado o no está en PATH." >&2
+  exit 1
+fi
+
+if ! command -v gosec >/dev/null 2>&1; then
+  echo "Error: gosec no está instalado o no está en PATH." >&2
+  exit 1
+fi
+
+# Escanea únicamente los cambios preparados para evitar revisar el historial.
+echo "[pre-commit] Ejecutando escaneo de secretos con gitleaks..."
+gitleaks protect --staged --redact --verbose
+
+# SAST completo: analiza el código fuente con Snyk Code.
+echo "[pre-commit] Ejecutando SAST completo con snyk code test..."
+snyk code test --min --severity-threshold=high
+
+# SAST con gosec: analiza todo el código y solo falla por severidad alta.
+echo "[pre-commit] Ejecutando SAST con gosec (severity high)..."
+gosec -severity high ./...
+
+# SCA: solo se ejecuta cuando go.sum está preparado para commit.
+if git diff --cached --name-only --diff-filter=ACMR -- 'go.sum' | grep -q .; then
+  echo "[pre-commit] go.sum cambió; ejecutando SCA con snyk test..."
+  snyk test --severity-threshold=high
+fi
+
+echo "[pre-commit] Todos los controles finalizaron correctamente."
