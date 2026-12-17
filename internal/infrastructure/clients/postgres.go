@@ -2,8 +2,8 @@ package clients
 
 import (
 	"context"
+	"degops-svc-golden/internal/domain/contracts"
 	"degops-svc-golden/internal/domain/models"
-	"degops-svc-golden/internal/domain/persistence"
 	"degops-svc-golden/internal/domain/types"
 	"errors"
 	"strings"
@@ -13,7 +13,7 @@ import (
 	"gorm.io/gorm"
 )
 
-var _ persistence.Repository = (*PostgresRepository)(nil)
+var _ contracts.Repository = (*PostgresRepository)(nil)
 
 var (
 	ErrDSNRequired    = errors.New("dsn is required")

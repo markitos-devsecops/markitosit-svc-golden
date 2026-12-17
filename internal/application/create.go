@@ -1,16 +1,16 @@
 package application
 
 import (
+	"degops-svc-golden/internal/domain/contracts"
 	"degops-svc-golden/internal/domain/models"
-	"degops-svc-golden/internal/domain/persistence"
 	"errors"
 )
 
 type CreateUseCase struct {
-	repository persistence.Repository
+	repository contracts.Repository
 }
 
-func NewCreateUseCase(repository persistence.Repository) *CreateUseCase {
+func NewCreateUseCase(repository contracts.Repository) *CreateUseCase {
 	return &CreateUseCase{
 		repository: repository,
 	}

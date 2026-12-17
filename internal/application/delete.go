@@ -1,15 +1,15 @@
 package application
 
 import (
-	"degops-svc-golden/internal/domain/persistence"
+	"degops-svc-golden/internal/domain/contracts"
 	"degops-svc-golden/internal/domain/types"
 )
 
 type DeleteUseCase struct {
-	repository persistence.Repository
+	repository contracts.Repository
 }
 
-func NewDeleteUseCase(repository persistence.Repository) *DeleteUseCase {
+func NewDeleteUseCase(repository contracts.Repository) *DeleteUseCase {
 	return &DeleteUseCase{
 		repository: repository,
 	}

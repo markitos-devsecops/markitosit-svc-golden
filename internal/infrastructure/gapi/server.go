@@ -3,8 +3,8 @@ package gapi
 import (
 	"context"
 	"degops-svc-golden/internal/application"
+	"degops-svc-golden/internal/domain/contracts"
 	"degops-svc-golden/internal/domain/models"
-	"degops-svc-golden/internal/domain/persistence"
 	"degops-svc-golden/internal/domain/types"
 	"degops-svc-golden/internal/infrastructure/clients"
 	"errors"
@@ -25,7 +25,7 @@ var (
 type Server struct {
 	UnimplementedChangeServiceServer
 
-	repository        persistence.Repository
+	repository        contracts.Repository
 	createUseCase     *application.CreateUseCase
 	updateUseCase     *application.UpdateUseCase
 	getUseCase        *application.GetUseCase
@@ -33,7 +33,7 @@ type Server struct {
 	listByUserUseCase *application.ListByUserUseCase
 }
 
-func NewServer(repository persistence.Repository) *Server {
+func NewServer(repository contracts.Repository) *Server {
 	return &Server{
 		repository:        repository,
 		createUseCase:     application.NewCreateUseCase(repository),

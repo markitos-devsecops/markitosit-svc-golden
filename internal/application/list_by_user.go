@@ -1,16 +1,16 @@
 package application
 
 import (
+	"degops-svc-golden/internal/domain/contracts"
 	"degops-svc-golden/internal/domain/models"
-	"degops-svc-golden/internal/domain/persistence"
 	"degops-svc-golden/internal/domain/types"
 )
 
 type ListByUserUseCase struct {
-	repository persistence.Repository
+	repository contracts.Repository
 }
 
-func NewListByUserUseCase(repository persistence.Repository) *ListByUserUseCase {
+func NewListByUserUseCase(repository contracts.Repository) *ListByUserUseCase {
 	return &ListByUserUseCase{
 		repository: repository,
 	}

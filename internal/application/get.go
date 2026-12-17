@@ -1,16 +1,16 @@
 package application
 
 import (
+	"degops-svc-golden/internal/domain/contracts"
 	"degops-svc-golden/internal/domain/models"
-	"degops-svc-golden/internal/domain/persistence"
 	"degops-svc-golden/internal/domain/types"
 )
 
 type GetUseCase struct {
-	repository persistence.Repository
+	repository contracts.Repository
 }
 
-func NewGetUseCase(repository persistence.Repository) *GetUseCase {
+func NewGetUseCase(repository contracts.Repository) *GetUseCase {
 	return &GetUseCase{
 		repository: repository,
 	}

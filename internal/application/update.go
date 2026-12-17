@@ -1,17 +1,17 @@
 package application
 
 import (
-	"degops-svc-golden/internal/domain/persistence"
+	"degops-svc-golden/internal/domain/contracts"
 	"degops-svc-golden/internal/domain/types"
 	"errors"
 	"time"
 )
 
 type UpdateUseCase struct {
-	repository persistence.Repository
+	repository contracts.Repository
 }
 
-func NewUpdateUseCase(repository persistence.Repository) *UpdateUseCase {
+func NewUpdateUseCase(repository contracts.Repository) *UpdateUseCase {
 	return &UpdateUseCase{
 		repository: repository,
 	}
